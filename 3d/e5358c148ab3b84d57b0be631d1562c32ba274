@@ -1,0 +1,36 @@
+CONTRIBUTING.zh.md
+  s_16f8e422e01759::t_dfa2c05d3bb082 12,47-53
+  s_16f8e422e01759::t_80fe0ffc0fe5b7 54
+scripts/release-plan.js
+  s_16f8e422e01759::t_abcdea117c9723 1-31
+test/release.test.js
+  s_16f8e422e01759::t_813e4731ba8406 1-32
+package.json
+  s_16f8e422e01759::t_e56feb96ce37c6 4-7
+.github/workflows/release.yml
+  s_16f8e422e01759::t_a2bf4cbb825bbb 13-15,58
+  s_16f8e422e01759::t_e5e9b68ee449f5 1-12,16-57,59-119
+CONTRIBUTING.md
+  s_16f8e422e01759::t_dfa2c05d3bb082 12,47-53
+  s_16f8e422e01759::t_7b46d4816cd04f 54
+package-lock.json
+  s_16f8e422e01759::t_93d0d021a84c11 1-8222
+scripts/verify-entry.js
+  s_16f8e422e01759::t_9cee0a1c1b959f 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "3de5358c148ab3b84d57b0be631d1562c32ba274",
+  "prompts": {},
+  "sessions": {
+    "s_16f8e422e01759": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27d9a-c6d5-7a91-aaf1-a3e4352476c1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "weiesky.wangc <weiesky.wangc@antgroup.com>"
+    }
+  }
+}
