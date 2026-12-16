@@ -1,0 +1,29 @@
+.github/workflows/.gitleaks.yml
+  s_16f8e422e01759::t_7b92c12217d46f 3-13,18,20-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "8039deb8730ee52530ebd5dbdc2787f68fa538c6",
+  "prompts": {},
+  "sessions": {
+    "s_16f8e422e01759": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27d9a-c6d5-7a91-aaf1-a3e4352476c1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "weiesky.wangc <weiesky.wangc@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_7b92c12217d46f": 35,
+    "t_7ba643bca73e01": 25,
+    "t_813e4731ba8406": 35,
+    "t_a2bf4cbb825bbb": 35,
+    "t_abcdea117c9723": 35,
+    "t_dfa2c05d3bb082": 35,
+    "t_e56feb96ce37c6": 35,
+    "t_e5e9b68ee449f5": 35
+  }
+}
