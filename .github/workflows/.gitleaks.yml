@@ -1,17 +1,42 @@
 name: gitleaks
 
-on: [push,pull_request]
+# release.yml calls the same check for main and makes it a release prerequisite.
+on:
+  workflow_call:
+  push:
+    branches-ignore: [main]
+    tags: ['**']
+  pull_request:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
 
 jobs:
   gitleaks:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-    - uses: actions/checkout@v2
-      with:
-        fetch-depth: '2'
-    - name: wget
-      uses: wei/wget@v1
-      with:
-        args: -O .gitleaks.toml https://raw.githubusercontent.com/ycjcl868/gitleaks/master/.gitleaks.toml
-    - name: gitleaks-action
-      uses: zricethezav/gitleaks-action@master
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the Gitleaks CLI and project rules
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o cli.tar.gz
+          echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  cli.tar.gz' | sha256sum -c -
+          tar xzf cli.tar.gz gitleaks
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/ycjcl868/gitleaks/0496567b6c7c3455c970eb42bdcba2c01931da73/.gitleaks.toml -o legacy.toml
+          echo '4e503b2fb25b5b5c2ed44a9fa8d620ff4ed82ea3a11f3452bd4d54c1fac6b8ff  legacy.toml' | sha256sum -c -
+          # Migrate the 31 legacy rules to v8, add upstream defaults and scan without blanket file exclusions.
+          # Match key files at a filename boundary so ordinary names like keyframes.js are not credentials.
+          awk '
+            /^\[whitelist\]/{exit}
+            /^\[\[rules\]\]/{print; print "id = \"legacy-" ++n "\""; next}
+            {sub("fileNameRegex","path"); sub("pem\\|key\\|shadow", "pem|key([./_-]|$)|shadow"); print}
+            END {if (n != 31) exit 1}
+          ' legacy.toml > scan.toml
+          printf '\n[extend]\nuseDefault = true\n' >> scan.toml
+      - name: Scan history with redacted output
+        run: '"$RUNNER_TEMP/gitleaks" git --redact=100 --config "$RUNNER_TEMP/scan.toml" .'

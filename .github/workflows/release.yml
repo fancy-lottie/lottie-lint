@@ -1,0 +1,119 @@
+name: CI and release
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    uses: ./.github/workflows/.gitleaks.yml
+
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      integrity: ${{ steps.plan.outputs.integrity }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.14.0
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npm run verify:entry
+      - name: Pack and smoke test the actual tarball
+        run: |
+          npm pack --ignore-scripts --json > "$RUNNER_TEMP/pack.json"
+          tarball="$(jq -er '.[0].filename' "$RUNNER_TEMP/pack.json")"
+          npm install --ignore-scripts --no-audit --prefix "$RUNNER_TEMP/consumer" "$PWD/$tarball"
+          node scripts/verify-entry.js "$RUNNER_TEMP/consumer/node_modules/lottie-lint"
+          npm publish "./$tarball" --ignore-scripts --dry-run
+      - id: plan
+        name: Check the version and tag
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/release-plan.js "$RUNNER_TEMP/pack.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'push' && steps.plan.outputs.version != ''
+        with:
+          name: package-${{ github.sha }}
+          path: lottie-lint-${{ steps.plan.outputs.version }}.tgz
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+
+  publish:
+    needs: [verify, scan]
+    if: >-
+      github.repository == 'fancy-lottie/lottie-lint' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      needs.verify.outputs.version != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    concurrency: lottie-lint-npm
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+      INTEGRITY: ${{ needs.verify.outputs.integrity }}
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.14.0
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package-${{ github.sha }}
+      - name: Publish the verified archive using npm trusted publishing
+        run: |
+          tarball="lottie-lint-$VERSION.tgz"
+          test "sha512-$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)" = "$INTEGRITY"
+          curl -fsS --retry 3 https://registry.npmjs.org/lottie-lint -o registry.json
+          if jq -e --arg v "$VERSION" '.versions | has($v)' registry.json >/dev/null; then
+            # A previous attempt may have published before losing its connection.
+            test "$(jq -er --arg v "$VERSION" '.versions[$v].dist.integrity' registry.json)" = "$INTEGRITY"
+            echo "Already published with the same digest."
+          else
+            latest="$(jq -er '."dist-tags".latest' registry.json)"
+            test "$latest" != "$VERSION"
+            test "$(printf '%s\n' "$latest" "$VERSION" | sort -V | tail -1)" = "$VERSION"
+            npm publish "./$tarball" --access public --tag latest --ignore-scripts --provenance --registry=https://registry.npmjs.org/
+          fi
+
+  release:
+    needs: [verify, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Create the Git tag and GitHub Release at the published commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: v${{ needs.verify.outputs.version }}
+        run: |
+          refs="repos/$GH_REPO/git/matching-refs/tags/$TAG"
+          existing="$(gh api "$refs" | jq -r --arg ref "refs/tags/$TAG" '.[] | select(.ref == $ref) | .object.sha')"
+          if [ -z "$existing" ]; then
+            gh api --method POST "repos/$GH_REPO/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA"
+          else
+            test "$existing" = "$GITHUB_SHA"
+          fi
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --verify-tag --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+          fi

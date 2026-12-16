@@ -1,8 +1,8 @@
 
 import LottieLint from './LottieLint';
 
-function lottieLint(jsonData) {
-  const lottieLint = new LottieLint(jsonData);
+function lottieLint(jsonData, language = 'zh') {
+  const lottieLint = new LottieLint(jsonData, language);
   return lottieLint.getResult();
 }
 

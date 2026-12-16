@@ -1,0 +1,500 @@
+{
+  "android": {
+    "repository": "https://github.com/airbnb/lottie-android",
+    "commit": "05ea92e90381eb8a8ae06855ea2b74f322bebbec",
+    "files": [
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/2FrameAnimation.json",
+        "sha256": "22549f8e6f2ce970cd1d92fe5229e0ef7b8b8a1518a5379b2f31eaecebf7c28d"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/2ParentsMatte.json",
+        "sha256": "d7c10601fecab388be8b894d5537d66a8e607e796bc60aee8e0e0eeae3b3c070"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/AnimatedShadow.json",
+        "sha256": "3663861519cf07b7f58d879536e5ecd8b186aacfe4d3c88674fa38401e5be733"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/AutoOrient.json",
+        "sha256": "4cdb900206b974756a9a2bf18565216f346d9ccd71ce45ca8ba43fad93232190"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/BeyondBounds.json",
+        "sha256": "9e4a44455a380f0ffa2a7812afbb7bbcd63b99ce24ccff35fdedb339c084cf9e"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/BounceEasings.json",
+        "sha256": "2866dfb1dbd02d839f5d7c58d5970c6b3e2681313e9bdf76c22381b3f4783fad"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/BoxPosition.json",
+        "sha256": "bdc8d8b06f2ff068db3ad5ba6b21bda2a009e42f428d4ebfdffff72b2764528e"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/CenteredText.json",
+        "sha256": "d03734f5c7495156c47951b17cf5321ac18fcf8cd4ef4ac2c542c50e720a63a3"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/DifferentPointsCount.json",
+        "sha256": "514a5841cb91b3e8fed810e8732260fb1b7b26d614d7a54de20f268a0fbfd144"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/DynamicGradient.json",
+        "sha256": "4c8c7539c7c9a3223ca56cec3fe0c460ebfa7adb7823bc91e20fd5dac9e880c1"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/Dynamic2.json",
+        "sha256": "e883281620fce4fa7380781c83c769c2af5d76200cd0aa8a4014238b3ded53ad"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/OverlapShapeWithOpacity.json",
+        "sha256": "7b0ffb0d299322fe10203e7db9e49ba96b17c45f0b99062bf75821a7725b0c64"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/EditedColor.json",
+        "sha256": "1ca17b502917ec43797586c0ac78f380cdb020fbcd557b7d8a91d4fd2badeafc"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/EndFrame.json",
+        "sha256": "4dd94f0e36e2a9e6939d903de3a770819373e54dd9dfdb5d0e541f6a649abab1"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/FillBlur.json",
+        "sha256": "f0d1b342c9c15bba2dec3e3da9017899567797a461c3f02d05aee551ebb72a27"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/Framerate.json",
+        "sha256": "5ba11c54f724ca60240b4ced0dede9cdbca920705858e91f7ea681563f667e54"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/GradientColorInterpolation.json",
+        "sha256": "dca17206017535605948fe6c5cc3ae6dac3458db1c54deace34281cc9af8f942"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/GradientFill.json",
+        "sha256": "dbb53166d96f98c73c07f008a69b9a14f0598ce229d4263097e67b587632c5e2"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/GradientOpacityInterpolation.json",
+        "sha256": "7f8802ece3394cb7dab297c667a9b616902b77180636dd949403267c8f60f7f6"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/GradientStrokeBlur.json",
+        "sha256": "ffbda2b66b0d69baedc38c58da81367eb1381193928b04020c4a84f7309cc426"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/GradientWithVaryingOpacityStops.json",
+        "sha256": "5045c55a6b686b87f73380ffca7dab39cbc7aa13de436ad7a7210bc1fd76e7db"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/Heart.json",
+        "sha256": "913f8124bab9fc6b8443903fef67bf7786527634ecc304d497cf740d7e2d7666"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/ImageWithShadow.json",
+        "sha256": "7a1e1518cfa6b72fe57ee4299574f0dcc5ffb4404c0b257bc2199907f11c4d9d"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/InterpolatorLoopBack.json",
+        "sha256": "2280456ea88e583e3bb49d177e5efb092f3307880091944a61de6ae9da68d670"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/KeyframeTypes.json",
+        "sha256": "19f395d85e2757a4eeed537b69ebf22954df2dee22138b830c97c4b32dfd36bd"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/LargeComposition.json",
+        "sha256": "912b77be0d10d21cd6f35954920793ec28d108bc4094e0d3114a5e07e06f765a"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/Laugh4.json",
+        "sha256": "77f6ff2b8d301100498d29caf97580d78d7d3fd2f30430ec0b64fc6e4bf8c457"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/LayerBlend_0.json",
+        "sha256": "9f91e90638edaff66b54d91e1d4931c0df3771287c07b65de1cd32e93fe8399c"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/LayerBlend_4.json",
+        "sha256": "74a7497900c6531ed58f0d3a5ca98e25e8787632d00bd9511099e94ebc76af98"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/LayerBlend_16.json",
+        "sha256": "92234f2d8a72d311db90254b25069fd3e5c01f7a695bb4d83ea26ce4e3fe0c8d"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/Marker.json",
+        "sha256": "4c0ca0291a742ad6efda93e83716ae4a65df30248a1c1d010eb14bec83d68d87"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/MaskA.json",
+        "sha256": "0c9012b291db7d292eab14e3016f9775aa4dd3fb6c7b881cda9e81dc73cafd98"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/MaskInv.json",
+        "sha256": "83657fc6dc1e429b110cdd0e23469bf0124a9d5eb60b3dfc4d19fe25327b3092"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/MaskNone.json",
+        "sha256": "2da163270c67ed992bbdc5a3436c9e89b912788b3a8226479b0deaadc28f981b"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/Masks.json",
+        "sha256": "4f8ee63ffdcfdfcaf8d9e87ec9f25a950bf8237ec1fa740177ad51341c373862"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/MattWithParentAlpha.json",
+        "sha256": "e6fbcc8ddda3e75091bae3582243547fef0663c63b559f3f3d1dbab5704e3cd3"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/MatteTimeStretchLine.json",
+        "sha256": "a92ea176b169e5e9705c0ef021dbf215659917a59ad4669f402b36118bf65b0d"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/MatteTimeStretchScan.json",
+        "sha256": "8a74eac9d9b14b14aa13776d7e958a48481278c8aca9fd93f0f9784901aa488c"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/MissingEndValue.json",
+        "sha256": "28974a91d25ac75f6d05fd94ffa52c0517433f273b5738ff7d2b426d15b71d75"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/Multiline.json",
+        "sha256": "4e550f4fe250dc846cdc7718443c6274bf65e708809989dde4a8f93268405285"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/NullEndShape.json",
+        "sha256": "8a24d9f7d16dc64fb4da616eec391849f3a2df8b55b5dda41f2af014c22500ae"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/OpacityStops.json",
+        "sha256": "1e04041be792c656e09a3a4e7f8f81baa19df888eb95f6758309896622de2ef5"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/Parenting.json",
+        "sha256": "678d76ad3c712fcf328e10a209c7472753c533c06fb4bdd0798c49e645609750"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/PrecompBlur.json",
+        "sha256": "4ceac84b77b489291428322995cc12337f60b21103cd422d51ea988db4d5946b"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/Precomps.json",
+        "sha256": "d0a598f5d6dc42d53cd36f65871e8e5aa85d2b77a767739fec07d7850b18f002"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/RTL.json",
+        "sha256": "f674df4c08d489bba12e00f606d30eae78e1eab17cd49c21a61f89bf48537fd3"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/Remap.json",
+        "sha256": "6b4e8e34acd063ba5119c254d3bc13e64051a2ff5a9332a612ce960474c61399"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/Repeater.json",
+        "sha256": "6c86f9b0e174a7d64cccfab839c36ace8581bc81da4d391b8266fa3a5b748b00"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/RoundedCorners.json",
+        "sha256": "9104fd288ed74d2a218e49a12d55d5ae596a3e57e3a044a591e8ee9dc2b8a349"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/RoundedNonClosed.json",
+        "sha256": "bcc6b5042d49da8ca5bd13e8986f8f34faf10f3da887214cad022dde19528eb8"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/Scale0.json",
+        "sha256": "6e9df4a11e0d82372bd52e8ae8f5c052ae30f009c8e00e0e234fb75767bdaa49"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/ShapeTypes.json",
+        "sha256": "d454562c8b6ac6bf42ac3fe98632ab6ff419784de8367c8e481a3571c2bda27d"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/Shapes.json",
+        "sha256": "748c57c45c1805c5df8316ae3546aa28020d5a05fb160a7988581f9c794da5a3"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/Skew.json",
+        "sha256": "3e690724fe7f6d6e431accd833f0d28bd889f33a240b7b1b30d72cf32dc4c6b1"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/SolidLayerTransform.json",
+        "sha256": "bc5e486c0364a937b094e419d8040cf62a5add4bb86948354eae34398845d371"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/SplitDimensions.json",
+        "sha256": "54d916e4e3a4ba07191a2cc6b2e4981ae28cf5f4e8ef8e039e9443fa82f91cc0"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/StartEndFrame.json",
+        "sha256": "c127322ee6e9c0d0fb2887a7cc4fd5ec34726162ac32fb881d83f26d3395f352"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/SzGlyph.json",
+        "sha256": "3daee8444976f13dff4ec7eb80bc537578db581a905775010635f40005b9e049"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/TextWithParentAlpha.json",
+        "sha256": "519069f1657d148b7138572b73e505b70d44d958d76401a418bcfdbfe124c52f"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/TimeRemapAndStartOffset.json",
+        "sha256": "0ed4adc03d7e4cdaa4b8b784f876c87e86d0119fccfe8c5aab66ec82d764c61b"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/TimeStretch.json",
+        "sha256": "aefe55fdf1e62b46da4350ba50be59c1499954980a6c5642c0d0361c2b36e0d0"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/TimeStretchAndStartOffset.json",
+        "sha256": "3bfaf18e894a826f2cf2b7fa8e761efd443bf0d206f65112761932da346a99e8"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/TimeStretchMask.json",
+        "sha256": "bf63ae4ceb1b3ae91896d1193ebac3f06cbc0e925b98c1fb833d8d809363e2fb"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/TimeStretchPrecomp.json",
+        "sha256": "367eb9cd54108cb937652a5790d99bf2a2b7c9a7b1beef3261763894ccb23215"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/TimeStretchPrecomp2.json",
+        "sha256": "9ee24ade7de7326b40d22be181dbb7e5c97c186dbd377fcee85d66106ece5fad"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/TrackMattes.json",
+        "sha256": "750881ce1ff1ab151064f270c008853361b24b600ac07a4a3365425575d13aaf"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/TransformWithoutEndValues.json",
+        "sha256": "2b0c31a5da89a00f20feec537f89dd7bb2140286c4e800ae3ffc3eacc2c49ad9"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/TrimPathWrapAround.json",
+        "sha256": "442c009ed193f59c0af6edc79ce26eae7d7ba16180eeb542cb92c992dccce5cb"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/TrimPathsInsideAndOutsideGroup.json",
+        "sha256": "2b2da6e38b1237c77365eade9da8b298e834cb08f1659a5384142e5fe826f15d"
+      },
+      {
+        "path": "snapshot-tests/src/main/assets/Tests/text_range_test_glyphs.json",
+        "sha256": "f657ed31498d810e6453684adc8b15d285d38f021a64c27561a361fc2bbba88d"
+      }
+    ]
+  },
+  "ios": {
+    "repository": "https://github.com/airbnb/lottie-ios",
+    "commit": "501004ddd2b12f4c85c1c5590fe46dc2a39e10e6",
+    "files": [
+      {
+        "path": "Tests/Samples/Boat_Loader.json",
+        "sha256": "c3b6fe29654c4a01529e289a0500400d3a0103ae95769319b2dd0eab06d56d4d"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_1169_four_shadows.json",
+        "sha256": "83faa09efc0d888ca09409aca96eec484c07b5edceeffc1d83b60c884c855a41"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_1169_shadow_style_animated.json",
+        "sha256": "0edb321dcbe71c2b2c7418a6b8d00dcae3a09d20d420b293f12623047447b69e"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_1223.json",
+        "sha256": "ce78ffca1f9efcecc11718a5256233aab07482578d9de9cab116b53dec33d644"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_1407.json",
+        "sha256": "5a39ffc3e8d91cf969f91232e09b2953f10afffc1087128a3984d1d6d99b1501"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_1460.json",
+        "sha256": "7738195f52935d5beb5f4865a604fd47619ceb353b398dba03c888e78930edec"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_1636.json",
+        "sha256": "ea2985856bf25fb326b914aecb2b35765bfe098485abb7f024fc57027cae9821"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_1717.json",
+        "sha256": "da59e13f735c2c6224099b093bf840e06fb63dac47e9aad6bbb03942a3568b0d"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_1725.json",
+        "sha256": "2e92550a5ad1b1a003b67dbfa2391bf122c05dd721e061a42cbc71f33f50d70a"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_1744.json",
+        "sha256": "8ca42872225b25f8050d66435ce59b6bd710bc091ce1ce5b65076edd464db5cc"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_1762.json",
+        "sha256": "a91d311010eb4b1554ebbb208b46165e1bbb496bf70510d05d4bcbc71f5437c4"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_1800.json",
+        "sha256": "2de407d4336ceb14f121faba8b9e620cc5666ab22b36e17dd688345a0d313d8f"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_1837_scale_rotation.json",
+        "sha256": "d4c529dcd7d948c30da383e9e9de843d187b576f88fee2fdf0b7c5d1be19e9ee"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_1855.json",
+        "sha256": "7e59f14ad3d79215e922535e3067acd2563ca82db33d6a2e2b1498cd25c975c9"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_1882.json",
+        "sha256": "c230483e82c3f81e2480c4071d731cf95ac28e4868c1f1a2768f9c47e95c3554"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_1932.json",
+        "sha256": "6becf7c0dee7bfedf2b3455c7fba572bb4925cc2434b426ef999f16f862eb6f0"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_1979.json",
+        "sha256": "d733f9559e4b2d6edb3c6c35f6c255f6d1eede0f3839e53cdefb12fa584c0735"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_2066.json",
+        "sha256": "b69ca499ab46bd885aa49b65df034e08086ad57fc2cce1ecfb3c53ff48ba892a"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_2209.json",
+        "sha256": "102dcb64e622d25c09eb8c0772d835e95a80de423e1585baee7cbacdf7c4dbfc"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_2330.json",
+        "sha256": "8f8e990839aa4cec007019f2b8e50c1683a21ba34b95726f60ac765678349c7d"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_769.json",
+        "sha256": "6410546fd70c42218de1711572348065088983b95bc7334b1bf1cd642b47fee3"
+      },
+      {
+        "path": "Tests/Samples/Issues/pr_1563.json",
+        "sha256": "cde122bece0165f72d25e87c4ea57eebe9d2d6a31252fbd9c72fa6d8115df881"
+      },
+      {
+        "path": "Tests/Samples/Issues/pr_1604_1.json",
+        "sha256": "892df3208a71348dc771f347ea3fff61d110f97855e106194d025b4787a953b9"
+      },
+      {
+        "path": "Tests/Samples/Issues/pr_1604_2.json",
+        "sha256": "f2082ad977b39169e426def50dcf67ebf50865be57dfb77705741232c56c87a7"
+      },
+      {
+        "path": "Tests/Samples/Issues/pr_1699.json",
+        "sha256": "a899e319b45bba6a3d5f17dd72a7117cbfc9586080cff7532bcb983224c83435"
+      },
+      {
+        "path": "Tests/Samples/Issues/pr_1734.json",
+        "sha256": "61805f0125e00070244ad9caec2c3fcd925f7bff2b3c256759a1c6defc65ac16"
+      },
+      {
+        "path": "Tests/Samples/Issues/pr_1930_all_axis.json",
+        "sha256": "81ef241f13b3b572d2699ee72649f2ecdeebdfcd9a1d93dd3dc910ea21fb1db9"
+      },
+      {
+        "path": "Tests/Samples/Issues/pr_1964.json",
+        "sha256": "592b776fd1ebb1d9c296a03484a4ed454bc074fded4f563e1bd84e08b738d997"
+      },
+      {
+        "path": "Tests/Samples/Issues/pr_2286.json",
+        "sha256": "21d578c1f08e134560ba1e9d2ab28b6f9b7b757dd2b0c857db873ad2682fd09f"
+      },
+      {
+        "path": "Tests/Samples/Issues/pr_2559.json",
+        "sha256": "ff94fbea15f2902d876794ad0f993bcb3e7dad6bca4241d39f05bd443f471588"
+      },
+      {
+        "path": "Tests/Samples/Issues/repeater_opacity.json",
+        "sha256": "86b5e8bfb537c2b3c045a031a7cc12e12a32733fa6a6eaf852b594499a818f51"
+      },
+      {
+        "path": "Tests/Samples/Nonanimating/BasicLayers.json",
+        "sha256": "756ce95981cd938d5311283733f55a5e530a2b6516d5985a3bcfafca404afb54"
+      },
+      {
+        "path": "Tests/Samples/Nonanimating/GeometryTransformTest.json",
+        "sha256": "d05a41c97447679535bea6686fb009bd9902a7a382bb8dcc9d8a572bea68269a"
+      },
+      {
+        "path": "Tests/Samples/Nonanimating/Text_AnimatedProperties.json",
+        "sha256": "efe8348972b4d74c8afd3189596ec16bb065cf475ab8a6e146e92258ac0faf3c"
+      },
+      {
+        "path": "Tests/Samples/Nonanimating/Text_Glyph.json",
+        "sha256": "83c95cdac677ae6c335ddc58fb2325f9ed5728c30bf06166a45e87cbf862d6de"
+      },
+      {
+        "path": "Tests/Samples/Nonanimating/Text_NoAscentOrLineHeight.json",
+        "sha256": "72a106f34e7cd4c4362fe143c0a8c8e67d9895066be2005b7fa7e5b6f561adf5"
+      },
+      {
+        "path": "Tests/Samples/Issues/issue_2150.json",
+        "sha256": "b7edbb8aed3f2ef8fabb4a035494fab2c4b40b8d97857e89ab97a370afb04092"
+      },
+      {
+        "path": "Tests/Samples/Nonanimating/blend_mode_test.json",
+        "sha256": "51f7512297d821bbc5eea454c37a085871eafde389a319cd1f22a18f32ddc54a"
+      },
+      {
+        "path": "Tests/Samples/Nonanimating/keypathTest.json",
+        "sha256": "125aacf313f8c9840d264799ac38238a4926115bb4c5d9ade80c5385d05f611e"
+      },
+      {
+        "path": "Tests/Samples/Nonanimating/verifyLineHeight.json",
+        "sha256": "0dd816f77080deb3f22871da92d3c8846f07f8ea25720fbcfdca9684fbc447c7"
+      },
+      {
+        "path": "Tests/Samples/success.json",
+        "sha256": "6830cfcc4188edceefae881bb51cf9e67cae6031a173111b33a89d6fe80f07e3"
+      },
+      {
+        "path": "Tests/Samples/timeremap.json",
+        "sha256": "01a05a5d54436313640831985dbf5e2537f267e9f5a471b0038a9372ffe5acf4"
+      }
+    ]
+  },
+  "web": {
+    "repository": "https://github.com/airbnb/lottie-web",
+    "commit": "bede03d25d232826e0c9dca1733d542d8a7754fb",
+    "files": [
+      {
+        "path": "test/animations/adrock.json",
+        "sha256": "d7aff23a26d05f1005afd636bb8fd55a10d2ed08458cc16adf1ab5e896331693"
+      },
+      {
+        "path": "test/animations/bacon.json",
+        "sha256": "2a2b0c41a827b818fced97425a62f3f366ec0e387328200be6b61b8fcdd88dc2"
+      },
+      {
+        "path": "test/animations/banner.json",
+        "sha256": "e18ddce5a70eadacedf3299ae8e9137546b1a1c3dad2fecd8d7c351f2ec9a39d"
+      },
+      {
+        "path": "test/animations/bodymovin.json",
+        "sha256": "cc18ed3dbe96c632d1ad13cb8828b28ad0fea7bb95d2e8b194e91654724c9ea5"
+      },
+      {
+        "path": "test/animations/footage/data.json",
+        "sha256": "25a650998212b0497495d3d4bee00e21ac69c67213e79630e33525a27d1b7421"
+      },
+      {
+        "path": "test/animations/lights.json",
+        "sha256": "6a4ac49f8b0b9d2a93bc6ecede15cc5a43088a5e6c5179ff4e7a614ba868dd5d"
+      },
+      {
+        "path": "test/animations/ripple.json",
+        "sha256": "9bae16bf6c26263b37d1330c2fbc49468a83753f6179818badcf4954ca8f11f0"
+      },
+      {
+        "path": "test/animations/starfish.json",
+        "sha256": "8a87402d48c24b8f3045679505536c8ad4c5dfe26703adb92429a9a13765c3cd"
+      }
+    ]
+  }
+}
