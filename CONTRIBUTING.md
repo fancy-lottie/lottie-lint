@@ -9,7 +9,7 @@ lottie-lint analyzes the animation data supplied by the caller and points to spe
 Run these commands from the repository root. The npm package contains compiled code, type declarations and documentation included by npm. Both the entry point check and the benchmark read `lib`, so rebuild after changing `src`.
 
 ```sh
-npm install
+npm ci
 npm run lint
 npm test
 npm run cov
@@ -43,6 +43,14 @@ Review tooling upgrades separately from rule changes. The project uses Babel 7, 
 3. Preserve the meaning of existing fields. For layers, shapes and masks, check that node annotations match the flat report list. Group related reasons on one layer. Keep findings at distinct locations separate even when names match. If a layer is always invisible, prioritize the visibility finding and keep independent compatibility checks.
 4. Compare the entire default result against the previous build. Explain each added, removed or reworded finding. Verify that inputs stay unchanged, repeated calls agree and reference order does not affect the decision. Derive expected values independently of the code under test.
 5. Bound the work for shared compositions, fractional frames, reference cycles and untrusted dimensions. Use `npm run benchmark` to measure lint time. Measure animation playback separately on the target devices.
+
+## Release a stable version
+
+Run `npm version patch --no-git-tag-version` (or choose the intended minor or major increment). Include both `package.json` and `package-lock.json` in a PR targeting `main`. Leave the version unchanged for ordinary changes. GitHub Actions creates the tag after publication.
+
+The [release workflow](.github/workflows/release.yml) scans for secrets, runs lint and tests, builds the package and installs the tarball in a clean consumer. PRs cannot publish. When a push to `main` increases the stable version, the `npm` environment publishes that exact archive with OIDC and provenance. The last job creates `vX.Y.Z` at the published commit and generates a GitHub Release.
+
+If publication or tagging fails, fix the cause and rerun the original workflow. An existing npm version must match the archive's SHA-512 digest. Conflicting tags and version rollbacks stop the release. Keep the npm trusted publisher bound to `fancy-lottie/lottie-lint`, `release.yml` and the `npm` environment, which only accepts deployments from `main`.
 
 ## Maintain both documentation languages
 

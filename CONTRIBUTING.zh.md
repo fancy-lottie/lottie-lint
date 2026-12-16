@@ -9,7 +9,7 @@ lottie-lint 只分析传入的动画数据，提供可定位的优化建议。�
 在仓库根目录执行下列命令。发布包仅包含编译产物、声明及 npm 自动包含的说明文件。基准测量和入口验证读取 lib，修改 src 后先重新构建。
 
 ```sh
-npm install
+npm ci
 npm run lint
 npm test
 npm run cov
@@ -43,6 +43,14 @@ npm pack --dry-run --ignore-scripts
 3. 新增报告保留已有字段语义。图层、形状和蒙版检查核对全局报告和节点标注的一致性。相同原因在同一层合并，不能按名称合并不同坐标、多个蒙版或同名编组。完全不可见时优先提示图层用途，保留独立兼容性问题。
 4. 与变更前的默认入口比较完整结果，列出每项新增、删除或文本变化的依据。检查输入未变、同文件重复调用一致、交换引用顺序不改变判断。避免直接将检测输出写成预期结果。
 5. 对共享合成、子帧、循环引用和不可信尺寸设置上限。运行 `npm run benchmark` 时把检测成本和动画自身的播放表现分开记录。
+
+## 发布正式版本
+
+执行 `npm version patch --no-git-tag-version`，也可以按计划升级次版本或主版本。把 `package.json` 和 `package-lock.json` 一起提交到以 `main` 为目标的 PR。日常改动保留版本号即可，GitHub Actions 会在发布后创建标签。
+
+[发布工作流](.github/workflows/release.yml) 会扫描密钥、检查代码、运行测试、构建并在独立目录中安装压缩包。PR 只做验证。推送到 `main` 且正式版本号升高时，`npm` 环境会通过 OIDC 发布同一份压缩包并生成来源证明。最后一步在发布对应的提交上创建 `vX.Y.Z` 标签和 GitHub Release。
+
+发布或打标签失败时，解决原因后重新运行原工作流。若 npm 已存在该版本，压缩包的 SHA-512 必须一致。标签冲突或版本回退会中止发布。npm 受信任发布者绑定 `fancy-lottie/lottie-lint`、`release.yml` 和 `npm` 环境，部署来源仅限 `main`。
 
 ## 维护双语文档
 

@@ -1,5 +1,5 @@
 const assert = require('assert');
-const pkg = require('..');
+const pkg = require(process.argv[2] || '..');
 const file = require('../test/case_data/gradient.json');
 const before = JSON.stringify(file);
 const result = pkg.default(file);
