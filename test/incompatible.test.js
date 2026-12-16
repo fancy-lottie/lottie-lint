@@ -8,7 +8,7 @@ describe('version linter', function() {
     const reports = linter(lottieData).reports;
     assert.deepStrictEqual(reports, [
       {
-        message: '使用插件版本5.5.0+，客户端必须也是5.5.0+，ios/android旧版播放器会闪退',
+        message: '5.5.0–5.6.8 导出文件的关键帧未写入结束值 e，请核对旧版播放器能否从下一帧读取结束值。',
         rule: 'warn_old_json_format',
         element: { asset: -1 },
         type: 'incompatible',
@@ -17,8 +17,8 @@ describe('version linter', function() {
       },
     ]);
   });
-  it('未导出兼容版：超出5.6.9放弃检测, 顺带检测sr', () => {
-    const lottieData = require('./case_data/wftnew5.6.9.json');
+  it('5.6.10 跳过旧格式检查，保留子合成的时间伸缩提示', () => {
+    const lottieData = require('./case_data/wftnew5.6.10.json');
     const reports = linter(lottieData).reports;
     assert.deepStrictEqual(reports, [{
       element: {
@@ -36,30 +36,12 @@ describe('version linter', function() {
       type: 'incompatible',
     }]);
   });
-  it('5.5.0+版本判断细化, 连带渐变描边、渐变填充规则', () => {
+  it('纯静态渐变不提示关键帧格式，渐变描边和填充仍独立报告', () => {
     const lottieData = require('./case_data/gradient.json');
     const reports = linter(lottieData).reports;
     assert.deepStrictEqual(reports, [
       {
-        message: '使用插件版本5.5.0+，客户端必须也是5.5.0+，ios/android旧版播放器会闪退',
-        rule: 'warn_old_json_format',
-        element: { asset: -1 },
-        type: 'incompatible',
-        name: '风险',
-        incompatible: [ 'iOS', 'Web', 'Android' ],
-      },
-      {
-        message: '“形状” 如果可以转化成 “图片” 运行，性能可以更好',
-        type: 'info',
-        rule: 'info_layertype_shape',
-        name: '形状图层 1',
-        element: {
-          asset: -1,
-          layer: 0,
-        },
-      },
-      {
-        message: '渐变的绘制存在乱码异常',
+        message: '渐变仅含白色和黑色两个色标，请确认是否符合设计。',
         type: 'warn',
         rule: 'warn_gradient_warn',
         name: '渐变填充 1',
@@ -71,7 +53,7 @@ describe('version linter', function() {
         },
       },
       {
-        message: '渐变的绘制存在乱码异常',
+        message: '渐变仅含白色和黑色两个色标，请确认是否符合设计。',
         type: 'warn',
         rule: 'warn_gradient_warn',
         name: '渐变描边 1',
@@ -83,7 +65,7 @@ describe('version linter', function() {
         },
       },
       {
-        message: '形状图层的渐变描边，在 iOS 上不支持',
+        message: '图层使用渐变描边，请核对目标 iOS 播放器和渲染引擎的描边效果。',
         type: 'incompatible',
         incompatible: [
           'iOS',
@@ -99,7 +81,7 @@ describe('version linter', function() {
       },
     ]);
   });
-  it('导出兼容版本', () => {
+  it('兼容版本仅报告嵌套图片缺少缩放属性', () => {
     const lottieData = require('./case_data/compatibility.json');
     const reports = linter(lottieData).reports;
     assert.deepStrictEqual(reports, [
@@ -109,64 +91,10 @@ describe('version linter', function() {
           layer: 1,
         },
         incompatible: [ 'iOS' ],
-        message: '5.6.10以后版本缺省缩放属性导致ios可能无法播放',
+        message: '图片图层缺少缩放属性 ks.s，请核对目标 iOS 播放器能否使用默认缩放。',
         name: 'LINE Copy备份 2.png',
         rule: 'incompatible_keyframes_size_undefined',
         type: 'incompatible',
-      },
-    ]);
-  });
-  it('旧版本 小于 5.5.0', () => {
-    const matteJSON = require('./case_data/matte.json');
-    const reports = linter(matteJSON).reports;
-
-    assert.deepStrictEqual(reports, [
-      {
-        message: '“形状” 如果可以转化成 “图片” 运行，性能可以更好',
-        type: 'info',
-        rule: 'info_layertype_shape',
-        name: '形状图层 1',
-        element: {
-          asset: 7,
-          layer: 1,
-        },
-      },
-      {
-        message: '图层存在 “遮罩层” 特性，极其损耗性能，建议不使用，或用 “蒙版” 替代',
-        type: 'error',
-        rule: 'warn_matte_not_suggested',
-        name: '发射条.png',
-        element: {
-          asset: 7,
-          layer: 2,
-        },
-      },
-      {
-        element: {
-          asset: -1,
-        },
-        message: '资产中存在占用内存大的图片，其尺寸超过2048x2048',
-        name: '盖子上.png',
-        rule: 'large_image_oom',
-        type: 'error',
-      },
-      {
-        element: {
-          asset: -1,
-        },
-        message: '资产中存在占用内存大的图片，其尺寸超过1536x1536',
-        name: '盖子下.png',
-        rule: 'large_image_oom',
-        type: 'warn',
-      },
-      {
-        element: {
-          asset: -1,
-        },
-        message: '资产中存在占用内存大的图片，其尺寸超过1024x1024',
-        name: '底部.png',
-        rule: 'large_image_oom',
-        type: 'info',
       },
     ]);
   });

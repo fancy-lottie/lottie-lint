@@ -1,14 +1,16 @@
 {
   "name": "lottie-lint",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "lottie json lint",
   "main": "lib/index.js",
   "scripts": {
-    "build": "rm -fr ./lib && babel src -d lib",
-    "lint": "eslint src test",
-    "test": "mocha --require intelli-espower-loader --require @babel/register --check-leaks -t 5000 test/*.test.js",
+    "build": "babel src --out-dir lib",
+    "lint": "eslint src test scripts",
+    "test": "mocha --require ./test/helpers/register.js --check-leaks -t 5000 test/*.test.js",
     "cov": "nyc --reporter=clover --reporter=text-summary npm run test",
-    "test-travis": "npm run test-cov"
+    "test-travis": "npm run cov",
+    "benchmark": "node --expose-gc scripts/benchmark.js",
+    "verify:entry": "node scripts/verify-entry.js"
   },
   "keywords": [
     "lottie",
@@ -27,18 +29,17 @@
   "author": "lottie lint team",
   "license": "MIT",
   "dependencies": {
+    "pako": "^2.2.0",
     "semver": "^5.6.0"
   },
   "devDependencies": {
-    "@babel/cli": "^7.6.0",
-    "@babel/core": "^7.6.0",
-    "@babel/preset-env": "^7.6.0",
-    "@babel/register": "^7.6.0",
-    "eslint": "^5.15.3",
+    "@babel/cli": "^7.29.0",
+    "@babel/core": "^7.29.0",
+    "@babel/preset-env": "^7.29.0",
+    "@babel/register": "^7.29.0",
+    "eslint": "^7.32.0",
     "eslint-config-egg": "7.2.0",
-    "intelli-espower-loader": "^1.0.1",
-    "mocha": "^5.2.0",
-    "nyc": "^14.1.1",
-    "power-assert": "^1.6.1"
+    "mocha": "^8.4.0",
+    "nyc": "^15.1.0"
   }
 }

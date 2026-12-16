@@ -1,70 +1,199 @@
-## lottie lint ![travis ci](https://travis-ci.com/Lottie-Lint/lottie-lint.svg?branch=master)
+# lottie-lint
 
-### use
+**English** · [简体中文](README.zh.md)
+
+**Find broken references, compatibility risks and optimization opportunities in a Lottie file before it ships.** Pass a parsed Lottie JSON object to one synchronous JavaScript function. It returns a list of findings and an annotated copy of the animation. Each finding identifies a rule, points to the affected part of the file and explains what to check or change.
+
+## Why use it?
+
+A file size limit alone misses problems that matter during handoff. A tiny PNG can expand into a large bitmap. One precomposition can appear dozens of times in the same frame. A valid JSON file can still refer to an image that the exporter left out.
+
+lottie-lint follows those relationships across the file. Its 44 rules help teams answer three questions before opening a player.
+
+| Question | What the linter can tell you | What to do next |
+| --- | --- | --- |
+| Is the export internally consistent? | A layer points to a missing image, two layers share an index, or a parent chain loops back on itself. | Go to the reported layer or asset and repair the export. |
+| What should we test on each platform? | A specific layer uses a blend mode, mask, gradient stroke, font or other feature worth checking on the listed targets. | Compare those layers in the player versions and renderers you ship. |
+| Where would optimization help? | A bitmap has transparent padding, a path has hundreds of vertices, or a layer stays invisible for part of its lifetime. | Review the suggested crop, path simplification or timing change, then compare the result with the original. |
+
+**For example**, a solid translucent overlay exported as a 750 × 1624 PNG can compress well on disk. Decoding it into RGBA8 takes about 4.65 MiB (750 × 1624 × 4 bytes). If every pixel in a supported embedded PNG has the same color and alpha, `solid_color_image` reports the opacity and suggests a same-size rectangle. A designer can preserve the color and opacity, check the edges and compositing, and remove the bitmap if the result matches.
+
+The library fits inside an asset uploader, an editor or a CI check. An editor can highlight the affected layer. A build can flag broken references while leaving design suggestions for review. Both can use the same rule IDs even when users read reports in different languages.
+
+**Scope.** The analysis uses only the supplied JSON and supported embedded image data. It never launches a player, executes expressions, loads external files, makes network requests or rewrites your input. It estimates potential costs from the file. Measure frame rate, CPU, GPU and peak memory on target devices, and use visual comparisons to verify changes. An empty report means no applicable rule fired within the analysis limits.
+
+## Install and run
+
+```sh
+npm install lottie-lint
+```
+
+With a bundler that supports default import interop, pass a parsed animation object.
 
 ```js
-// es module
 import linter from 'lottie-lint';
-const { json, reports } = linter(lottie json);
 
-// node.js
-const linter = require('lottie-lint');
-const { json, reports } = linter.default(lottie json);
+const { json, reports } = linter(animationData, 'en');
 ```
 
-### lint rules
+In Node.js with CommonJS, use the `default` export. The class is available on the same function.
 
-| 规则名 | 属性 | 等级 | 说明 |
-| ---- | ---- | ---- | ---- |
-| info_mask_mode | 蒙版 | info | |
-| info_layertype_shape | 形状的性能优化 | info | |
-| incompatible_gradient_strokes | 渐变描边兼容性 | incompatible | [lottie Supported Features](https://www.yuque.com/lottie/document/supported-features) |
-| incompatible_layer_effects | 效果滤镜 | incompatible | [lottie Supported Features](https://www.yuque.com/lottie/document/supported-features) |
-| incompatible_mask_mode | 蒙版的兼容性 | incompatible | [lottie Supported Features](https://www.yuque.com/lottie/document/supported-features) |
-| incompatible_auto_orient | 自动定向 | incompatible | [lottie Supported Features](https://www.yuque.com/lottie/document/supported-features) |
-| incompatible_time_remap | 时间重映射 | incompatible | [lottie Supported Features](https://www.yuque.com/lottie/document/supported-features) |
-| warn_gradient_warn | 异常渐变 | warn | |
-| warn_fonts_json | 字体兼容性 | warn | 字体数据检测 |
-| warn_old_json_format | 插件版本5.5.0+兼容性 | warn | ae 插件版本识别；5.5.0+ 的判断建议 |
-| warn_layertype_solid | 纯色模块 | warn | |
-| warn_matte_not_suggested | 遮罩层 | error | 当前图层存在遮罩层，建议使用蒙版替代 |
-| error_invalid_layer | 无效图层 | error | 当前图层进场时间大于动画结束时间，建议删除图层 |
+```js
+const linter = require('lottie-lint').default;
 
-附：规则详细说明 https://www.yuque.com/lottie/lint
+const result = linter(animationData);                  // Simplified Chinese
+const english = linter(animationData, 'en');           // English
+const instance = new linter.LottieLint(animationData, 'en');
+const sameResult = instance.getResult();
+```
 
-### 等级
+### Report language
 
-- error: 错误，渲染错误，务必处理
-- warn: 警告，建议优化
-- info: 提示，通常存在优化空间
-- incompatible: 兼容性问题
+`linter(animationData, language?)` and `new linter.LottieLint(animationData, language?)` accept the same optional second argument.
 
-### report 对象
+| Language | Accepted values |
+| --- | --- |
+| Simplified Chinese (default) | `'zh'`, `'zh-CN'` |
+| English | `'en'`, `'en-US'`, `'en-GB'` |
 
-```ts
-// 的坐标系表示出来
-interface report {
-  // 提示的文本内容
-  message: string;
-  // 类型，枚举: 'error', 'warn', 'info', 'incompatible'
-  type: string;
-  // ['iOS', 'Web', 'Android']
-  incompatible: string[];
-  // 规则名称
-  rule: string;
-  // 层命名
-  name: string;
-  // 当前对象的坐标系
-  element: element;
-  // 当前对象父级节点的坐标系
-  parentElement: element;
+Omitting the argument preserves the original Chinese output. Unsupported values fall back to Chinese. Each call chooses its own language. Only `message` and labels generated by the library change. Names and IDs from the source file retain their original spelling. Rule IDs, severity, platform lists, locations and report order stay the same.
+
+## From a report to a fix
+
+This small example has one image layer and an empty asset list. Run it in Node.js after installation.
+
+```js
+const linter = require('lottie-lint').default;
+const animation = {
+  v: '5.12.0', fr: 30, ip: 0, op: 60, w: 200, h: 200,
+  assets: [],
+  layers: [{
+    ind: 7, ty: 2, nm: 'Logo', refId: 'logo', ip: 0, op: 60,
+    ks: { s: { a: 0, k: [100, 100, 100] } }
+  }]
+};
+
+const { json, reports } = linter(animation, 'en');
+console.log(reports[0]);
+```
+
+```json
+{
+  "rule": "error_invalid_ref_id",
+  "type": "error",
+  "message": "No image matches refId “logo”. Check the asset reference.",
+  "name": "Logo",
+  "element": { "asset": -1, "layer": 0 }
 }
-// more see `index.d.ts`
 ```
 
-附: 坐标系的表达: https://www.yuque.com/lottie/xdrbsp/zg967e
+`asset: -1` points to the main composition. `layer: 0` selects the first entry in `json.layers`, even though its Lottie `ind` is `7`. The same report is attached to `json.layers[0].reports`. Restore the missing image asset with `id: 'logo'` or point the layer at the correct existing image, then lint the updated export again.
 
-### TODO
+### Using reports in a larger project
 
-- [ ] 更好的lint位置提示 
-- [ ] lint 添加 Expressions 的警告
+Use `rule` for automation and `message` for display. For example, a project can block a handoff on unresolved references while keeping all findings available to its review UI.
+
+```js
+const blockingRules = new Set([
+  'error_invalid_ref_id', 'error_invalid_parent',
+  'error_parent_cycle', 'error_precomp_cycle'
+]);
+
+const blockers = reports.filter(report => blockingRules.has(report.rule));
+```
+
+The returned object has two fields. `json` is a deep copy with node annotations and legacy timing defaults for precompositions. Keep the original export for playback and compression. `reports` is the complete flat list, including file and asset findings that may have no node annotation.
+
+| Report field | How to use it |
+| --- | --- |
+| `rule` | Stable identifier for filters, policies and comparisons across languages. |
+| `type` | `error`, `warn`, `info` or `incompatible`. Review each rule before deciding what should block delivery. |
+| `message`, `name` | Localized advice and the related object name or generated label. Some source objects have no name. |
+| `element` | Zero-based array positions. `asset` selects the main composition (`-1`) or `json.assets[asset]`. Optional `layer`, `shape`, `groupIt` and `mask` narrow the location. |
+| `incompatible` | Optional list of platforms to verify. The file cannot identify the installed player or renderer. |
+| `parentElement` | Parent location supplied by some legacy reports. |
+
+For deeply nested groups, `groupIt` stores only the final item index. The message includes the full path, such as `shapes[0].it[1].it[2]`. Mask reports carry the mask index and attach to the containing layer.
+
+## What the rules check
+
+### Export format and player compatibility
+
+Exports older than Bodymovin 4.4.0 get a version warning. For versions 5.5.0 through 5.6.8, the keyframe format warning requires animated properties and no array-valued end keyframe `e`. A missing or invalid version leaves other applicable checks enabled.
+
+Separate rules cover missing layer indices, missing image scale, fonts, time stretch, time remapping, 3D transforms, auto-orient, blend modes, layer effects, masks, track mattes, gradient strokes, rounded corners, two-stop white-to-black gradients and solid layers. Platform lists identify review targets. Actual support depends on the player version and renderer.
+
+### References and timing
+
+| Rules | What triggers a finding |
+| --- | --- |
+| `error_duplicate_asset_id`, `error_duplicate_layer_ind` | Repeated asset ID in the file or layer index in a single composition. |
+| `error_invalid_ref_id`, `error_invalid_parent` | Missing or mismatched image or precomposition reference, or a missing parent in the current composition. |
+| `error_parent_cycle`, `error_precomp_cycle` | A loop in the parent or precomposition graph. |
+| `unused_asset`, `unreachable_asset` | No references, or references only from outside the graph reachable from the main composition. |
+| `error_invalid_layer` | An empty layer interval or a layer outside every known playback window of its composition. |
+
+Intervals include the in point and exclude the out point. For reused precompositions, the linter considers all reachable intervals. Time remapping, nonpositive stretch and uncertain timing limit these checks. Layers used as parents or track mattes are protected from timing removal suggestions.
+
+### Images
+
+| Rule | Evidence and suggested review |
+| --- | --- |
+| `large_image_oom` | Pixel area reaches 1024², 1536² or 2048² pixels, corresponding to `info`, `warn` and `error`. This legacy rule uses the root location. |
+| `total_image_memory` | At least two declared images together reach 8 MiB at four bytes per pixel, including unused images. The message also gives embedded data bytes after Base64 decoding. |
+| `duplicate_image` | Two assets contain identical embedded data. Verify dimensions and references before sharing an asset. |
+| `transparent_image`, `solid_color_image` | All pixels are transparent, or every pixel has the same nonzero-alpha RGBA value. Check placeholder use or consider a rectangle. |
+| `info_image_has_blank` | Removing transparent borders saves more than 100 pixels and leaves less than 95% of the original area. |
+| `warn_image_has_blank_width_mask` | The same crop would affect a masked image. Verify mask coordinates manually. The rule keeps the historical spelling. |
+| `sparse_image` | At most 5% of at least 900 pixels are visible and the crop criteria are unmet. Review the layout. |
+| `info_image_oversize` | The image has at least 900 pixels and its estimated maximum scale is below 95%. Check sharpness at the suggested dimensions. |
+| `image_coverage` | Estimated image rectangles inside the canvas total at least three canvas areas. The report gives the first peak interval and counts overlaps repeatedly. |
+
+**Scale and coverage.** Scale estimates include parents, precompositions and keyframe endpoints across uses. Uncertain bounds from expressions, remapping, easing overshoot, 3D transforms, masks or mattes can suppress resize advice. Coverage uses static 2D transforms and clipping through at most 32 transform levels. It skips uncertain rectangles and can include transparent regions inside a rectangle. Pixel savings and overlapping area cannot predict encoded byte savings or frame time.
+
+**Pixel analysis.** The linter can inspect embedded, static, non-interlaced PNGs with 8-bit grayscale, grayscale-alpha, RGB or RGBA, and 1/2/4/8-bit indexed color. Only indexed images support `tRNS` here. It checks dimensions and chunk checksums. Each image is limited to 4,194,304 pixels. Per file, it attempts up to 256 images, 12,582,912 pixels and 8 MiB of PNG data. Unsupported, corrupt or over-budget images skip pixel checks. External files contribute metadata only.
+
+### Layer lifetime and keyframes
+
+| Rule | When to review |
+| --- | --- |
+| `invisible_layer` | A hidden layer, zero opacity or zero scale on both axes keeps a layer invisible across its active range. Check placeholders and precomposition audio. |
+| `trim_layer` | Invisible leading and trailing intervals total at least three frames locally and on the main timeline when both can be calculated. Preserve transitions and later reappearances. |
+| `redundant_keyframes` | A constant transform, intermediate samples on a plateau, or at least two out-of-range keys beyond those needed for boundary interpolation. |
+| `dense_keyframes` | At least 30 consecutive sampling intervals of one frame or less in the same active window. Inspect the curve before reducing samples. |
+| `export_attributes` | At least 20 transform values with more than three decimal places or at least 20 export markers. Check precision and marker dependencies before compression. |
+
+Frame ranges use local composition time. The linter maps intervals through `st` and `sr`, merges overlaps and excludes gaps when estimating main timeline duration. Different layers can overlap, so adding their durations can double-count time. If the mapping exceeds the analysis budget, only local intervals are shown.
+
+Transform checks cover opacity, scale, rotation, position (including separate X/Y tracks), anchor point and skew. Hold and spatial tracks are excluded from redundancy suggestions. Precision checks count transform keyframe `s/e/to/ti` values. Marker checks consider keyframe `n` and layer or shape `mn`, leaving user names (`nm`) out of the count.
+
+### Shape and composition complexity
+
+`info_layertype_shape` combines applicable findings into one report per layer. Simple shapes alone do not trigger a recommendation to rasterize them.
+
+| Feature | Review threshold |
+| --- | --- |
+| Geometry | 20 shapes or 150 custom path vertices. |
+| Morphs | Four changing paths or 20 keyframes across those paths. |
+| Repeaters | Sampled copies increase the shape or vertex count and reach a geometry threshold. |
+| Gradients and trims | 12 color stops or four Trim Paths operators. |
+| Masks and groups | Four active masks, 150 mask vertices or five levels of nested groups containing shapes. |
+
+A morphing path contributes its largest sampled vertex count once. Repeaters copy preceding items in their group. Their sampled maxima can occur at different times and exclude easing overshoot.
+
+`composition_complexity` distinguishes layer definitions from instances after expanding references. For example, a ten-layer precomposition used 16 times contributes 160 inner instances plus its 16 containers. The rule reports at least 100 expanded instances, 16 instances of one precomposition, eight nesting levels or 50 simultaneously active instances. The first peak frame helps locate a busy interval for playback testing.
+
+Definition counts include unused compositions. Expansion starts at the main composition and includes containers and nulls. Peak timing excludes hidden layers. Repeater and instance estimates cap at 100,000. Above 10,000 instances or with uncertain timing, the peak can be omitted. Broken or cyclic references take priority over speculative estimates.
+
+## Acting on suggestions
+
+Review broken references and unused assets first. Then consider [lottie-compress](https://github.com/fancy-lottie/lottie-compress) for applicable changes. Crop and resize checks follow its 1.3.0 defaults. Simple embedded PNGs with a single root use can receive specific `imageBlank` or `imageResize` suggestions. Review nested or shared images manually. Re-run lint after each edit because cropping changes the dimensions used for resizing.
+
+For `export_attributes`, review `getMiniAttr` against precision and marker requirements. If using `fixAttrIndIsUndefined`, verify index uniqueness and parent links when existing indices are nonconsecutive. lottie-lint leaves these decisions and all edits to the caller.
+
+## Reference
+
+- [TypeScript declarations](index.d.ts)
+- [All 44 rules and changes from 1.2.0](RULES.md) (Chinese)
+- [Real animation fixtures and provenance](test/real/README.md) (Chinese)
+- [Contributing and verification](CONTRIBUTING.md)

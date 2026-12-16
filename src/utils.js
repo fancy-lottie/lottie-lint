@@ -66,89 +66,26 @@ const layerMapping = {
     saturation: 13,
     color: 14,
     luminosity: 15,
-    chinese: {
-      0: '正常',
-      1: '相乘',
-      2: '屏幕',
-      3: '覆盖',
-      4: '变暗',
-      5: '变亮',
-      6: '颜色减淡',
-      7: '颜色加深',
-      8: '强光',
-      9: '柔光',
-      10: '差值',
-      11: '经典差值',
-      12: '色相',
-      13: '饱和度',
-      14: '颜色',
-      15: '光度',
-    },
   },
 };
 
-// 获取assetsItem的帧结束时间, 注: 帧的结束时间取自层的(op-st)/sr;
-const getAssetItemOp = (lottieFile, id) => {
-  let op = 0;
-  // 主layers遍历
-  lottieFile.layers.forEach(item => {
-    if (item.refId === id) {
-      op = (item.op - item.st) / item.sr;
-    }
-  });
-  if (!op) {
-    // assets的layers遍历
-    lottieFile.assets.forEach(asset => {
-      asset.layers && asset.layers.forEach(item => {
-        if (item.refId === id) {
-          op = (item.op - item.st) / item.sr;
-        }
-      });
-    });
-  }
-  return op;
+// 完整分组路径不进入公开的 element。序列化后的深层路径保留在提示文本中。
+const shapePaths = new WeakMap();
+const trackShape = (element, parent, isGroup) => {
+  const path = isGroup ? (shapePaths.get(parent) || []).concat(element.groupIt) : [];
+  shapePaths.set(element, path);
+  return path;
 };
 
-/**
- * 获取对象节点: 未完成版本
- * @param {object} lottieFile lottie文件
- * @param {object} Element
- * interface Element {  // 坐标系可以表达任意位置的element
- *   asset: Number;  // -1～∞，其中-1代表lottie，0～∞代表lottie.assets[asset]
- *   layer: Number;  // 非必填属性 undefined || 0～∞，代表asset.layers[layer]
- *   shape: Number;  // 非必填属性 undefined || 0～∞，代表layer.shapes[shape]
- *   groupIt: Number;  // 非必填属性 undefined || 0～∞，代表shape.gr.it[groupIt]
- *   mask: Number;  // 非必填属性 undefined || 0～∞，代layer.masksProperties[mask]
- *   type: String;  // 非必填属性 undefined || 类型，用于辅助快速定位，在结构化以后会帮忙导出
- *   ty: String;  // 非必填属性 undefined || 类型，type的辅助属性
- * }
- * @return {function} element
- **/
-const getNode = (lottieFile, Element) => {
-  let node = lottieFile;
-  function deepGet(preNode, ele, type) {
-    let element = preNode;
-    const eleType = ele[type];
-    if (eleType !== undefined && eleType !== -1) {
-      switch (type) {
-        case 'mask':
-          element = preNode.masksProperties[eleType];
-          break;
-        case 'groupIt':
-          element = preNode.gr.it[eleType];
-          break;
-        default:
-          element = preNode[`${type}s`][eleType];
-          break;
-      }
-    }
-    return element;
+const getNode = (json, element) => {
+  const { asset = -1, layer, shape, groupIt, mask } = element;
+  let node = asset === -1 ? json : json.assets[asset];
+  if (layer !== undefined && layer !== -1) node = node.layers[layer];
+  if (shape !== undefined && shape !== -1) node = node.shapes[shape];
+  if (groupIt !== undefined && groupIt !== -1) {
+    for (const index of shapePaths.get(element) || [ groupIt ]) node = node.it[index];
   }
-  node = deepGet(node, Element, 'asset');
-  node = deepGet(node, Element, 'layer');
-  node = deepGet(node, Element, 'shape');
-  node = deepGet(node, Element, 'groupIt');
-  node = deepGet(node, Element, 'mask');
+  if (mask !== undefined && mask !== -1) node = node.masksProperties[mask];
   return node;
 };
 
@@ -175,28 +112,42 @@ const areaStatistics = lottieFile => {
   });
 };
 
-// 获取子合成的名字
-const getAssetItemName = (lottieFile, id) => {
-  let name;
-  lottieFile.layers.forEach(item => {
-    if (item.refId === id) {
-      name = item.nm;
+// 独立调用工具函数时仍支持未建立索引的文件。主检测流程直接复用引用索引。
+function references(json, id, uses) {
+  if (uses) return uses.get(id) || [];
+  const result = [];
+  function collect(item, asset) {
+    for (const layer of item.layers || []) {
+      if (layer.refId === id) result.push({ asset, layer });
     }
-  });
-  lottieFile.assets.forEach(asset => {
-    if (asset.layers) {
-      asset.layers.forEach(item => {
-        if (item.refId === id) {
-          name = item.nm;
-        }
-      });
-    }
-  });
-  return name;
+  }
+  collect(json, -1);
+  (json.assets || []).forEach(collect);
+  return result;
+}
+
+// 仅用于兼容 1.2.0 的返回副本。有效播放区间在 timeline 中独立计算。
+const getAssetItemOp = (json, id, uses) => {
+  let rootEnd = 0;
+  let nestedEnd = 0;
+  for (const { asset, layer } of references(json, id, uses)) {
+    const { op, st = 0, sr = 1 } = layer;
+    const end = (op - st) / sr;
+    if (!Number.isFinite(end)) continue;
+    if (asset === -1) rootEnd = end;
+    else nestedEnd = end;
+  }
+  return rootEnd || nestedEnd;
+};
+
+const getAssetItemName = (json, id, uses) => {
+  const refs = references(json, id, uses);
+  return refs.length ? refs[refs.length - 1].layer.nm : undefined;
 };
 
 export default {
   getAssetItemOp,
+  trackShape,
   getNode,
   isImage,
   isPrecomp,

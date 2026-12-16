@@ -1,5 +1,6 @@
 module.exports = {
   extends: 'eslint-config-egg',
+  globals: { atob: 'readonly' },
   parserOptions: {
     sourceType: 'module',
   },

@@ -1,0 +1,14 @@
+const assert = require('assert');
+const pkg = require('..');
+const file = require('../test/case_data/gradient.json');
+const before = JSON.stringify(file);
+const result = pkg.default(file);
+assert.deepStrictEqual(Object.keys(result).sort(), [ 'json', 'reports' ]);
+assert.strictEqual(typeof result.then, 'undefined');
+assert.deepStrictEqual(new pkg.default.LottieLint(file).getResult(), result);
+assert(result.reports.some(r => r.rule === 'incompatible_gradient_strokes'));
+const english = pkg.default(file, 'en');
+assert.deepStrictEqual(new pkg.default.LottieLint(file, 'en').getResult(), english);
+assert(english.reports.some(r => r.rule === 'incompatible_gradient_strokes' && r.message.includes('gradient stroke')));
+assert.strictEqual(JSON.stringify(file), before);
+console.log(process.version, 'CommonJS / default / LottieLint OK');

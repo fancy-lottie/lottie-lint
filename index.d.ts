@@ -1,4 +1,6 @@
 declare module 'lottie-lint' {
+  export type Language = 'zh' | 'en' | 'zh-CN' | 'en-US' | 'en-GB';
+
   // 坐标系可以表达任意位置的element
   interface element {
     // -1～∞，其中-1代表lottie，0～∞代表lottie.assets[asset]
@@ -43,7 +45,7 @@ declare module 'lottie-lint' {
     private json: any;
     private reports: report[];
 
-    constructor(jsonData: any);
+    constructor(jsonData: any, language?: Language);
 
     private init;
 
@@ -68,5 +70,9 @@ declare module 'lottie-lint' {
     getResult(): LottieLintResult;
   }
 
-  export default function lottieLint(json: any): LottieLintResult
+  const lottieLint: {
+    (json: any, language?: Language): LottieLintResult;
+    LottieLint: typeof LottieLint;
+  };
+  export default lottieLint;
 }
